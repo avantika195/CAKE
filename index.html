@@ -25,6 +25,7 @@
       <a href="#desserts">Desserts</a>
       <a href="#cookies">Cookies</a>
       <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -316,6 +317,15 @@
       </div>
     </section>
 
+    <section id="reviews">
+      <div class="section-heading">
+        <div class="eyebrow">Kind Words from Our Customers</div>
+        <h2>Reviews</h2>
+        <p>Every celebration is sweeter when we get to be a part of it.</p>
+      </div>
+      <div class="reviews-grid"></div>
+    </section>
+
     <section id="contact">
       <div class="section-heading">
         <div class="eyebrow">Let's Bake Something Beautiful</div>
@@ -324,9 +334,9 @@
       </div>
 
       <div class="contact-box">
-        <div class="script">Made with care, served with sweetness.</div>
-        <h3>Place Your Order</h3>
-        <p>
+        <div class="script contact-script">Made with care, served with sweetness.</div>
+        <h3 class="contact-order-title">Place Your Order</h3>
+        <p class="contact-order-description">
           Customized cake orders are accepted. Please contact us in advance
           with your preferred flavour, weight, design, delivery date and budget.
         </p>
@@ -337,12 +347,11 @@
           <span>Freshly Made to Order</span>
         </div>
 
-        <!-- Replace the details below with the bakery's real information -->
-        <p><strong>Phone:</strong> +91 XXXXX XXXXX</p>
-        <p><strong>Location:</strong> Your bakery location</p>
-        <p><strong>Order Enquiries:</strong> yourbakery@email.com</p>
+        <p><strong class="contact-phone-label">Phone:</strong> <span class="contact-phone"></span></p>
+        <p><strong class="contact-location-label">Location:</strong> <span class="contact-location"></span></p>
+        <p><strong class="contact-email-label">Order Enquiries:</strong> <span class="contact-email"></span></p>
 
-        <a class="button" href="mailto:yourbakery@email.com">Send an Enquiry</a>
+        <a class="button contact-button" href="mailto:yourbakery@email.com">Send an Enquiry</a>
       </div>
     </section>
   </main>
@@ -372,36 +381,111 @@
       <button class="admin-close" id="closeAdminPanel" aria-label="Close admin mode">×</button>
     </div>
 
-    <p class="admin-help">Edit existing menu cards, add new ones, or remove items. Changes are saved in this browser only.</p>
+    <p class="admin-help">Manage menu cards, gallery images, reviews, and all Contact section content. Changes are shared with site visitors.</p>
 
     <div class="admin-actions">
       <button class="button" id="addNewCard">+ Add Card</button>
       <button class="admin-secondary-button" id="resetMenu">Reset Sample Menu</button>
     </div>
 
-    <form id="cardForm" class="admin-form">
-      <h3 id="formTitle">Add Menu Card</h3>
-      <input type="hidden" id="editIndex" value="-1">
-      <label>Category
-        <select id="cardCategory" required>
-          <option value="cakes">Cakes</option>
-          <option value="brownies">Brownies</option>
-          <option value="desserts">Desserts</option>
-          <option value="cookies">Cookies</option>
-        </select>
-      </label>
-      <label>Title<input id="cardTitle" required maxlength="60"></label>
-      <label>Short subtitle<input id="cardSubtitle" required maxlength="80"></label>
-      <label>Image URL<input id="cardImage" type="url" required placeholder="https://..."></label>
-      <label>Description<textarea id="cardDescription" required maxlength="300"></textarea></label>
-      <label>Rate per ½ kg<input id="cardPrice" required placeholder="₹500 / ½ kg"></label>
-      <div class="admin-form-buttons">
-        <button class="button" type="submit">Save Card</button>
-        <button class="admin-secondary-button" type="button" id="cancelEdit">Cancel</button>
-      </div>
-    </form>
+    <details class="admin-section" open>
+      <summary>Menu cards</summary>
+      <form id="cardForm" class="admin-form">
+        <h3 id="formTitle">Add Menu Card</h3>
+        <input type="hidden" id="editIndex" value="-1">
+        <label>Category
+          <select id="cardCategory" required>
+            <option value="cakes">Cakes</option>
+            <option value="brownies">Brownies</option>
+            <option value="desserts">Desserts</option>
+            <option value="cookies">Cookies</option>
+          </select>
+        </label>
+        <label>Title<input id="cardTitle" required maxlength="60"></label>
+        <label>Short subtitle<input id="cardSubtitle" required maxlength="80"></label>
+        <label>Image URL<input id="cardImage" type="url" required placeholder="https://..."></label>
+        <label>Description<textarea id="cardDescription" required maxlength="300"></textarea></label>
+        <label>Rate per ½ kg<input id="cardPrice" required placeholder="₹500 / ½ kg"></label>
+        <div class="admin-form-buttons">
+          <button class="button" type="submit">Save Card</button>
+          <button class="admin-secondary-button" type="button" id="cancelEdit">Cancel</button>
+        </div>
+      </form>
+      <div class="admin-list" id="adminList"></div>
+    </details>
 
-    <div class="admin-list" id="adminList"></div>
+    <details class="admin-section">
+      <summary>Gallery</summary>
+      <form id="galleryHeadingForm" class="admin-form">
+        <h3>Gallery text</h3>
+        <label>Eyebrow<input name="galleryEyebrow" required maxlength="80"></label>
+        <label>Title<input name="galleryTitle" required maxlength="80"></label>
+        <label>Description<textarea name="galleryDescription" required maxlength="300"></textarea></label>
+        <button class="button" type="submit">Save Gallery Text</button>
+      </form>
+      <form id="galleryForm" class="admin-form">
+        <h3 class="admin-item-form-title">Add gallery image</h3>
+        <label>Image URL<input name="image" type="url" required placeholder="https://..."></label>
+        <label>Image description<input name="alt" required maxlength="120"></label>
+        <button class="button" type="submit">Add Image</button>
+      </form>
+      <div class="admin-list" id="galleryList"></div>
+    </details>
+
+    <details class="admin-section">
+      <summary>Reviews</summary>
+      <form id="reviewsHeadingForm" class="admin-form">
+        <h3>Reviews section text</h3>
+        <label>Eyebrow<input name="reviewsEyebrow" required maxlength="80"></label>
+        <label>Title<input name="reviewsTitle" required maxlength="80"></label>
+        <label>Description<textarea name="reviewsDescription" required maxlength="300"></textarea></label>
+        <label>Empty-state message<input name="reviewsEmptyMessage" required maxlength="200"></label>
+        <button class="button" type="submit">Save Reviews Text</button>
+      </form>
+      <form id="reviewsForm" class="admin-form">
+        <h3 class="admin-item-form-title">Add review</h3>
+        <label>Customer name<input name="author" required maxlength="80"></label>
+        <label>Review<textarea name="quote" required maxlength="500"></textarea></label>
+        <label>Rating
+          <select name="rating" required>
+            <option value="5">5 stars</option>
+            <option value="4">4 stars</option>
+            <option value="3">3 stars</option>
+            <option value="2">2 stars</option>
+            <option value="1">1 star</option>
+          </select>
+        </label>
+        <button class="button" type="submit">Add Review</button>
+      </form>
+      <div class="admin-list" id="reviewsList"></div>
+    </details>
+
+    <details class="admin-section">
+      <summary>Contact section</summary>
+      <form id="contactForm" class="admin-form">
+        <h3>Contact section text</h3>
+        <label>Eyebrow<input name="eyebrow" required maxlength="100"></label>
+        <label>Title<input name="title" required maxlength="100"></label>
+        <label>Intro description<textarea name="description" required maxlength="500"></textarea></label>
+        <label>Contact background image URL<input name="backgroundImage" type="url" placeholder="https://..."></label>
+        <h3 class="admin-subheading">Contact card</h3>
+        <label>Script line<input name="script" required maxlength="120"></label>
+        <label>Card title<input name="orderTitle" required maxlength="100"></label>
+        <label>Order description<textarea name="orderDescription" required maxlength="500"></textarea></label>
+        <label>Card background image URL<input name="cardBackgroundImage" type="url" placeholder="https://..."></label>
+        <label>Feature text 1<input name="feature1" required maxlength="100"></label>
+        <label>Feature text 2<input name="feature2" required maxlength="100"></label>
+        <label>Feature text 3<input name="feature3" required maxlength="100"></label>
+        <label>Phone label<input name="phoneLabel" required maxlength="50"></label>
+        <label>Phone number / text<input name="phone" required maxlength="100"></label>
+        <label>Location label<input name="locationLabel" required maxlength="50"></label>
+        <label>Location text<input name="location" required maxlength="200"></label>
+        <label>Email label<input name="emailLabel" required maxlength="50"></label>
+        <label>Order enquiry email<input name="email" type="email" required maxlength="150"></label>
+        <label>Button text<input name="buttonText" required maxlength="80"></label>
+        <button class="button" type="submit">Save Contact Section</button>
+      </form>
+    </details>
   </aside>
 
   <div class="admin-overlay" id="adminOverlay"></div>
