@@ -19,15 +19,15 @@ Keep all these files together in one folder.
 Click the discreet three-dot button at the bottom-right of the site and sign in
 with the admin account. The admin panel can:
 
-- Add, edit, and remove menu cards, including their image URLs.
+- Add, edit, and remove text-only menu cards; menu cards do not contain images.
 - Add, edit, and remove Gallery images, including their descriptions.
 - Add, edit, and remove customer reviews. Reviews are published only by the
   signed-in admin; visitors cannot submit them.
 - Edit the Gallery and Reviews headings, and all Contact section text, links,
   feature labels, and background images.
 
-Use publicly accessible `https://` image URLs for menu, Gallery, and Contact
-background images. Changes are saved to Supabase and synchronized to visitors.
+Use publicly accessible `https://` image URLs for Gallery and Contact background
+images. Changes are saved to Supabase and synchronized to visitors.
 Do not use the Reset Sample Menu button unless you intend to replace the entire
 menu with the original sample cards.
 

@@ -42,7 +42,6 @@
     category: document.getElementById("cardCategory"),
     title: document.getElementById("cardTitle"),
     subtitle: document.getElementById("cardSubtitle"),
-    image: document.getElementById("cardImage"),
     description: document.getElementById("cardDescription"),
     price: document.getElementById("cardPrice")
   };
@@ -63,22 +62,13 @@
       category: card.closest("section").id,
       title: card.querySelector(".front-content h3")?.textContent.trim() || "Untitled",
       subtitle: card.querySelector(".front-content small")?.textContent.trim() || "Freshly baked",
-      image: card.querySelector(".card-front img")?.src || "",
       description: card.querySelector(".card-back p")?.textContent.trim() || "",
       price: card.querySelector(".price")?.textContent.trim() || "Price on request"
     }));
   }
 
   function normalizeMenuItems(items) {
-    return items.filter(item => item && typeof item === "object").map(item => {
-      const categoryImage = originalMenu.find(sample => sample.category === item.category)?.image;
-      return {
-        ...item,
-        image: typeof item.image === "string" && item.image.trim()
-          ? item.image
-          : categoryImage || originalMenu[0]?.image || ""
-      };
-    });
+    return items.filter(item => item && typeof item === "object").map(({ image, ...item }) => item);
   }
 
   function readInitialContent() {
@@ -193,7 +183,6 @@
     card.innerHTML = `
       <div class="flip-inner">
         <div class="card-face card-front">
-          <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.title)}">
           <div class="front-content"><h3>${escapeHTML(item.title)}</h3><small>${escapeHTML(item.subtitle)}</small></div>
         </div>
         <div class="card-face card-back">
