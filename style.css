@@ -175,15 +175,35 @@ h2 {
 
 .menu-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 28px;
-  max-width: 1250px;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 22px;
+  max-width: 1080px;
   margin: auto;
 }
 
 .flip-card {
-  height: 365px;
+  height: 290px;
   perspective: 1200px;
+}
+
+.flip-card:nth-child(4n + 1) {
+  --card-color: #fde3e8;
+  --card-back-color: #fff3f5;
+}
+
+.flip-card:nth-child(4n + 2) {
+  --card-color: #e4e0f6;
+  --card-back-color: #f3f0fc;
+}
+
+.flip-card:nth-child(4n + 3) {
+  --card-color: #dff0e5;
+  --card-back-color: #f0f8f2;
+}
+
+.flip-card:nth-child(4n) {
+  --card-color: #f8eccb;
+  --card-back-color: #fcf6e5;
 }
 
 .flip-inner {
@@ -212,16 +232,20 @@ h2 {
 
 .front-content {
   height: 100%;
-  padding: 17px 20px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   text-align: center;
 }
 
+.card-front {
+  background: var(--card-color, #fde3e8);
+}
+
 .front-content h3 {
   margin: 0;
-  font-size: 1.65rem;
+  font-size: 1.55rem;
 }
 
 .front-content small {
@@ -234,20 +258,20 @@ h2 {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 28px;
+  padding: 20px;
   text-align: center;
-  background: linear-gradient(145deg, #fff4f7, #f7eaf4);
+  background: var(--card-back-color, #fff3f5);
 }
 
 .card-back h3 {
-  font-size: 2rem;
-  margin: 0 0 12px;
+  font-size: 1.7rem;
+  margin: 0 0 10px;
 }
 
 .card-back p {
-  font-size: .83rem;
-  line-height: 1.8;
-  margin: 0 0 18px;
+  font-size: .78rem;
+  line-height: 1.65;
+  margin: 0 0 14px;
 }
 
 .price {
