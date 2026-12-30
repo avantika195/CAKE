@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mrs. Homebaker | Eggless Homemade Bakes</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+  <!-- Supabase (cloud sync for admin menu edits) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+</head>
+
+<body>
+  <header class="navbar">
+    <a class="brand" href="#home">Mrs. Homebaker</a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#cakes">Cakes</a>
+      <a href="#brownies">Brownies</a>
+      <a href="#desserts">Desserts</a>
+      <a href="#cookies">Cookies</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow">Eggless • Homemade • Freshly Baked</div>
+        <h1>Mrs. Homebaker</h1>
+        <div class="script">Little treats, lovingly made.</div>
+        <p>
+          Discover handcrafted cakes, fudgy brownies, delicate desserts and
+          freshly baked cookies made with care, creativity and completely
+          vegetarian ingredients.
+        </p>
+        <a class="button" href="#cakes">Explore Our Menu</a>
+      </div>
+    </section>
+
+    <div class="notice">
+      Customized cake orders are warmly accepted. Share your theme, flavour,
+      colour palette and occasion with us, and let us create something special.
+    </div>
+
+    <section class="category" id="cakes">
+      <div class="section-heading">
+        <div class="eyebrow">The Celebration Collection</div>
+        <h2>Cakes</h2>
+        <p>Soft, creamy and made for your sweetest celebrations. Hover over a cake to view its description and rate.</p>
+      </div>
+
+      <div class="menu-grid">
+        <article class="flip-card" tabindex="0">
+          <div class="flip-inner">
+            <div class="card-face card-front">
+              <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85" alt="Chocolate cake">
+              <div class="front-content"><h3>Chocolate</h3><small>Rich and indulgent</small></div>
+            </div>
+            <div class="card-face card-back">
+              <h3>Chocolate Cake</h3>
+              <p>Moist chocolate sponge layered with smooth chocolate cream for true cocoa lovers.</p>
+              <span class="price">₹450 / ½ kg</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip-card" tabindex="0">
+          <div class="flip-inner">
+            <div class="card-face card-front">
+              <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=900&q=85" alt="Strawberry cake">
+              <div class="front-content"><h3>Strawberry</h3><small>Fresh and fruity</small></div>
+            </div>
+            <div class="card-face card-back">
+              <h3>Strawberry Cake</h3>
+              <p>Delicate vanilla sponge with strawberry filling and a light, creamy finish.</p>
+              <span class="price">₹400 / ½ kg</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip-card" tabindex="0">
+          <div class="flip-inner">
+            <div class="card-face card-front">
+              <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=900&q=85" alt="Vanilla cake">
+              <div class="front-content"><h3>Vanilla</h3><small>Classic and comforting</small></div>
+            </div>
+            <div class="card-face card-back">
+              <h3>Vanilla Cake</h3>
+              <p>Fluffy vanilla sponge paired with silky vanilla cream and a timeless flavour.</p>
+              <span class="price">₹350 / ½ kg</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip-card" tabindex="0">
+          <div class="flip-inner">
+            <div class="card-face card-front">
+              <img src="https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?auto=format&fit=crop&w=900&q=85" alt="Black forest cake">
+              <div class="front-content"><h3>Black Forest</h3><small>Chocolate and cherries</small></div>
+            </div>
+            <div class="card-face card-back">
+              <h3>Black Forest</h3>
+              <p>Chocolate sponge, cherry filling and whipped cream in a classic celebration cake.</p>
+              <span class="price">₹550 / ½ kg</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip-card" tabindex="0">
+          <div class="flip-inner">
+            <div class="card-face card-front">
+              <img src="https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=900&q=85" alt="Butterscotch cake">
+              <div class="front-content"><h3>Butterscotch</h3><small>Caramel crunch</small></div>
+            </div>
+            <div class="card-face card-back">
+              <h3>Butterscotch</h3>
+              <p>Light sponge, caramel cream and crunchy butterscotch pieces in every bite.</p>
+              <span class="price">₹700 / ½ kg</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip-card" tabindex="0">
+          <div class="flip-inner">
+            <div class="card-face card-front">
+              <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=85" alt="Gulab jamun cake">
+              <div class="front-content"><h3>Gulab Jamun</h3><small>Indian-inspired sweetness</small></div>
+            </div>
+            <div class="card-face card-back">
+              <h3>Gulab Jamun Cake</h3>
+              <p>A fusion of soft cake, fragrant cardamom, creamy layers and gulab jamun pieces.</p>
+              <span class="price">₹750 / ½ kg</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="category" id="brownies">
+      <div class="section-heading">
+        <div class="eyebrow">Small Squares of Happiness</div>
+        <h2>Brownies</h2>
+        <p>Dense, chocolatey and perfect for gifting, sharing or keeping all to yourself.</p>
+      </div>
+
+      <div class="menu-grid">
+        <article class="flip-card" tabindex="0">
+          <div class="flip-inner">
+            <div class="card-face card-front">
+              <img src="https://images.unsplash.com/photo-1564355808539-22fda35bed7e?auto=format&fit=crop&w=900&q=85" alt="Classic chocolate brownies">
+              <div class="front-content"><h3>Classic Fudge</h3><small>Deep chocolate flavour</small></div>
+            </div>
+            <div class="card-face card-back">
+              <h3>Classic Fudge</h3>
+              <p>Rich, fudgy brownies with a soft centre and a delicate crackly top.</p>
+              <span class="price">₹500 / ½ kg</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip-card" tabindex="0">
+          <div class="flip-inner">
+            <div class="card-face card-front">
+              <img src="https://images.unsplash.com/photo-1614088685112-0a760b71a3f0?auto=format&fit=crop&w=900&q=85" alt="Walnut brownies">
+              <div class="front-content"><h3>Walnut</h3><small>Nutty and fudgy</small></div>
+            </div>
+            <div class="card-face card-back">
+              <h3>Walnut Brownies</h3>
+              <p>Fudgy chocolate brownies loaded with crunchy walnuts for a satisfying bite.</p>
+              <span class="price">₹600 / ½ kg</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip-card" tabindex="0">
+          <div class="flip-inner">
+            <div class="card-face card-front">
+              <img src="https://images.unsplash.com/photo-1599785209707-a456fc1337bb?auto=format&fit=crop&w=900&q=85" alt="Caramel brownies">
+              <div class="front-content"><h3>Caramel Swirl</h3><small>Sweet and silky</small></div>
+            </div>
+            <div class="card-face card-back">
+              <h3>Caramel Swirl</h3>
+              <p>Chocolate brownies finished with ribbons of buttery caramel.</p>
+              <span class="price">₹650 / ½ kg</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="category" id="desserts">
+      <div class="section-heading">
+        <div class="eyebrow">Beyond the Cake Box</div>
+        <h2>Sweet Little Desserts</h2>
+        <p>Charming treats for tea-time cravings, celebrations and everything in between.</p>
+      </div>
+
+      <div class="menu-grid">
+        <article class="flip-card" tabindex="0">
+          <div class="flip-inner">
+            <div class="card-face card-front">
+              <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=900&q=85" alt="Glazed doughnuts">
+              <div class="front-content"><h3>Cloud Doughnuts</h3><small>Soft and glazed</small></div>
+            </div>
+            <div class="card-face card-back">
+              <h3>Cloud Doughnuts</h3>
+              <p>Light, fluffy doughnuts finished with delicate glazes and pretty toppings.</p>
+              <span class="price">₹450 / ½ kg</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip-card" tabindex="0">
+          <div class="flip-inner">
+            <div class="card-face card-front">
+              <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=85" alt="Berry dessert cup">
+              <div class="front-content"><h3>Berry Cloud Cups</h3><small>Fruity and creamy</small></div>
+            </div>
+            <div class="card-face card-back">
+              <h3>Berry Cloud Cups</h3>
+              <p>Layered cream, soft cake crumbs and berry compote served in individual cups.</p>
+              <span class="price">₹550 / ½ kg</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip-card" tabindex="0">
+          <div class="flip-inner">
+            <div class="card-face card-front">
+              <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=900&q=85" alt="Mini cheesecakes">
+              <div class="front-content"><h3>Mini Cheesecakes</h3><small>Silky and creamy</small></div>
+            </div>
+            <div class="card-face card-back">
+              <h3>Mini Cheesecakes</h3>
+              <p>Individual creamy cheesecake portions with a buttery base and seasonal toppings.</p>
+              <span class="price">₹700 / ½ kg</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="category" id="cookies">
+      <div class="section-heading">
+        <div class="eyebrow">Baked with a Little Crunch</div>
+        <h2>Cookies</h2>
+        <p>Buttery, crisp-edged and lovingly baked for everyday indulgence.</p>
+      </div>
+
+      <div class="menu-grid">
+        <article class="flip-card" tabindex="0">
+          <div class="flip-inner">
+            <div class="card-face card-front">
+              <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=900&q=85" alt="Chocolate chip cookies">
+              <div class="front-content"><h3>Chocolate Chip</h3><small>Classic comfort</small></div>
+            </div>
+            <div class="card-face card-back">
+              <h3>Chocolate Chip</h3>
+              <p>Golden cookies packed with chocolate chips and a soft, buttery centre.</p>
+              <span class="price">₹400 / ½ kg</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip-card" tabindex="0">
+          <div class="flip-inner">
+            <div class="card-face card-front">
+              <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=900&q=85" alt="Butter cookies">
+              <div class="front-content"><h3>Butter Cookies</h3><small>Delicate and crumbly</small></div>
+            </div>
+            <div class="card-face card-back">
+              <h3>Butter Cookies</h3>
+              <p>Classic melt-in-the-mouth cookies with a rich buttery aroma.</p>
+              <span class="price">₹350 / ½ kg</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip-card" tabindex="0">
+          <div class="flip-inner">
+            <div class="card-face card-front">
+              <img src="https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?auto=format&fit=crop&w=900&q=85" alt="Red velvet cookies">
+              <div class="front-content"><h3>Red Velvet</h3><small>Pretty and indulgent</small></div>
+            </div>
+            <div class="card-face card-back">
+              <h3>Red Velvet Cookies</h3>
+              <p>Soft red velvet cookies with white chocolate chips and a gentle cocoa flavour.</p>
+              <span class="price">₹550 / ½ kg</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="section-heading">
+        <div class="eyebrow">A Glimpse of Our Bakes</div>
+        <h2>Gallery</h2>
+        <p>A small collection of sweet moments. Replace these sample images with your own bakery photographs.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1557979619-445218f326b9?auto=format&fit=crop&w=900&q=85" alt="Decorated cake">
+        <img src="https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=900&q=85" alt="Cupcakes">
+        <img src="https://images.unsplash.com/photo-1575377427642-087cf684f29d?auto=format&fit=crop&w=900&q=85" alt="Baked dessert">
+        <img src="https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=900&q=85" alt="Fresh cookies">
+        <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=900&q=85" alt="Cupcake close-up">
+        <img src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=900&q=85" alt="Fresh pastries">
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-heading">
+        <div class="eyebrow">Let's Bake Something Beautiful</div>
+        <h2>Contact</h2>
+        <p>Have a celebration coming up? Contact us for flavours, availability, customized cakes and special requests.</p>
+      </div>
+
+      <div class="contact-box">
+        <div class="script">Made with care, served with sweetness.</div>
+        <h3>Place Your Order</h3>
+        <p>
+          Customized cake orders are accepted. Please contact us in advance
+          with your preferred flavour, weight, design, delivery date and budget.
+        </p>
+
+        <div class="contact-details">
+          <span>Eggless & Vegetarian</span>
+          <span>Customized Cakes Available</span>
+          <span>Freshly Made to Order</span>
+        </div>
+
+        <!-- Replace the details below with the bakery's real information -->
+        <p><strong>Phone:</strong> +91 XXXXX XXXXX</p>
+        <p><strong>Location:</strong> Your bakery location</p>
+        <p><strong>Order Enquiries:</strong> yourbakery@email.com</p>
+
+        <a class="button" href="mailto:yourbakery@email.com">Send an Enquiry</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Mrs. Homebaker. All rights reserved. | Eggless and completely vegetarian.
+  </footer>
+
+
+  <!-- Discreet developer access -->
+  <button class="admin-dots" id="adminDots" aria-label="•••">•••</button>
+
+  <div class="admin-key-widget" id="adminKeyWidget" aria-hidden="true">
+    <button class="admin-close" id="closeKeyWidget" aria-label="Close">×</button>
+    <label for="adminKeyInput">Admin Key:</label>
+    <input id="adminKeyInput" type="password" placeholder="______________" autocomplete="off">
+    <button class="button admin-small-button" id="unlockAdmin">Enter</button>
+    <p class="admin-message" id="adminKeyMessage"></p>
+  </div>
+
+  <aside class="admin-panel" id="adminPanel" aria-hidden="true">
+    <div class="admin-panel-header">
+      <div>
+        <span class="eyebrow">Private Workspace</span>
+        <h2>Admin Mode</h2>
+      </div>
+      <button class="admin-close" id="closeAdminPanel" aria-label="Close admin mode">×</button>
+    </div>
+
+    <p class="admin-help">Edit existing menu cards, add new ones, or remove items. Changes are saved in this browser only.</p>
+
+    <div class="admin-actions">
+      <button class="button" id="addNewCard">+ Add Card</button>
+      <button class="admin-secondary-button" id="resetMenu">Reset Sample Menu</button>
+    </div>
+
+    <form id="cardForm" class="admin-form">
+      <h3 id="formTitle">Add Menu Card</h3>
+      <input type="hidden" id="editIndex" value="-1">
+      <label>Category
+        <select id="cardCategory" required>
+          <option value="cakes">Cakes</option>
+          <option value="brownies">Brownies</option>
+          <option value="desserts">Desserts</option>
+          <option value="cookies">Cookies</option>
+        </select>
+      </label>
+      <label>Title<input id="cardTitle" required maxlength="60"></label>
+      <label>Short subtitle<input id="cardSubtitle" required maxlength="80"></label>
+      <label>Image URL<input id="cardImage" type="url" required placeholder="https://..."></label>
+      <label>Description<textarea id="cardDescription" required maxlength="300"></textarea></label>
+      <label>Rate per ½ kg<input id="cardPrice" required placeholder="₹500 / ½ kg"></label>
+      <div class="admin-form-buttons">
+        <button class="button" type="submit">Save Card</button>
+        <button class="admin-secondary-button" type="button" id="cancelEdit">Cancel</button>
+      </div>
+    </form>
+
+    <div class="admin-list" id="adminList"></div>
+  </aside>
+
+  <div class="admin-overlay" id="adminOverlay"></div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
