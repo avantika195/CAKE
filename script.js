@@ -41,7 +41,6 @@
   const fields = {
     category: document.getElementById("cardCategory"),
     title: document.getElementById("cardTitle"),
-    subtitle: document.getElementById("cardSubtitle"),
     description: document.getElementById("cardDescription"),
     price: document.getElementById("cardPrice")
   };
@@ -58,17 +57,16 @@
   }
 
   function readInitialMenu() {
-    return [...document.querySelectorAll(".category[id] .flip-card")].map(card => ({
+    return [...document.querySelectorAll(".category[id] .menu-item")].map(card => ({
       category: card.closest("section").id,
-      title: card.querySelector(".front-content h3")?.textContent.trim() || "Untitled",
-      subtitle: card.querySelector(".front-content small")?.textContent.trim() || "Freshly baked",
-      description: card.querySelector(".card-back p")?.textContent.trim() || "",
+      title: card.querySelector(".menu-item-name")?.textContent.trim() || "Untitled",
+      description: card.querySelector("p")?.textContent.trim() || "",
       price: card.querySelector(".price")?.textContent.trim() || "Price on request"
     }));
   }
 
   function normalizeMenuItems(items) {
-    return items.filter(item => item && typeof item === "object").map(({ image, ...item }) => item);
+    return items.filter(item => item && typeof item === "object").map(({ image, subtitle, ...item }) => item);
   }
 
   function readInitialContent() {
@@ -178,19 +176,13 @@
 
   function createCard(item) {
     const card = document.createElement("article");
-    card.className = "flip-card";
-    card.tabIndex = 0;
+    card.className = "menu-item";
     card.innerHTML = `
-      <div class="flip-inner">
-        <div class="card-face card-front">
-          <div class="front-content"><h3>${escapeHTML(item.title)}</h3><small>${escapeHTML(item.subtitle)}</small></div>
-        </div>
-        <div class="card-face card-back">
-          <h3>${escapeHTML(item.title)}</h3>
-          <p>${escapeHTML(item.description)}</p>
-          <span class="price">${escapeHTML(item.price)}</span>
-        </div>
-      </div>`;
+      <div class="menu-item-copy">
+        <h3 class="menu-item-name">${escapeHTML(item.title)}</h3>
+        <p>${escapeHTML(item.description)}</p>
+      </div>
+      <span class="price">${escapeHTML(item.price)}</span>`;
     return card;
   }
 
@@ -198,9 +190,9 @@
     Object.keys(categoryNames).forEach(category => {
       const section = document.getElementById(category);
       if (!section) return;
-      const grid = section.querySelector(".menu-grid");
-      grid.replaceChildren();
-      menu.filter(item => item.category === category).forEach(item => grid.appendChild(createCard(item)));
+      const menuList = section.querySelector(".menu-list");
+      menuList.replaceChildren();
+      menu.filter(item => item.category === category).forEach(item => menuList.appendChild(createCard(item)));
     });
     renderMenuAdminList();
   }
