@@ -188,15 +188,15 @@ h2 {
   padding: 18px 24px;
   border: 1px solid rgba(91,53,65,.08);
   border-radius: 18px;
-  background: var(--row-color, #fde3e8);
+  background-color: #fde3e8;
   box-shadow: 0 8px 20px rgba(116, 55, 77, 0.08);
   transition: transform .2s ease, box-shadow .2s ease;
 }
 
-.menu-item:nth-child(4n + 1) { --row-color: #fde3e8; }
-.menu-item:nth-child(4n + 2) { --row-color: #e8e3f7; }
-.menu-item:nth-child(4n + 3) { --row-color: #e1f0e5; }
-.menu-item:nth-child(4n) { --row-color: #fbf0d4; }
+.menu-list > .menu-item:nth-child(4n + 1) { background-color: #f9dbe3; }
+.menu-list > .menu-item:nth-child(4n + 2) { background-color: #e1dcf3; }
+.menu-list > .menu-item:nth-child(4n + 3) { background-color: #d9ecdf; }
+.menu-list > .menu-item:nth-child(4n) { background-color: #f8ebc9; }
 
 .menu-item:hover {
   transform: translateY(-2px);
