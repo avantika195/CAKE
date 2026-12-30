@@ -175,14 +175,15 @@ h2 {
 
 .menu-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 22px;
-  max-width: 1080px;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 220px));
+  justify-content: center;
+  gap: 18px;
+  max-width: 1000px;
   margin: auto;
 }
 
 .flip-card {
-  height: 290px;
+  height: 225px;
   perspective: 1200px;
 }
 
@@ -224,7 +225,7 @@ h2 {
   inset: 0;
   backface-visibility: hidden;
   overflow: hidden;
-  border-radius: 24px;
+  border-radius: 20px;
   box-shadow: var(--shadow);
   background: white;
   border: 1px solid rgba(200,95,131,.12);
@@ -232,7 +233,7 @@ h2 {
 
 .front-content {
   height: 100%;
-  padding: 16px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -258,30 +259,30 @@ h2 {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 20px;
+  padding: 16px;
   text-align: center;
   background: var(--card-back-color, #fff3f5);
 }
 
 .card-back h3 {
-  font-size: 1.7rem;
-  margin: 0 0 10px;
+  font-size: 1.55rem;
+  margin: 0 0 8px;
 }
 
 .card-back p {
-  font-size: .78rem;
-  line-height: 1.65;
-  margin: 0 0 14px;
+  font-size: .74rem;
+  line-height: 1.5;
+  margin: 0 0 10px;
 }
 
 .price {
   display: inline-block;
-  padding: 8px 15px;
+  padding: 6px 12px;
   border-radius: 30px;
   background: white;
   color: var(--rose);
   font-weight: 600;
-  font-size: .9rem;
+  font-size: .82rem;
 }
 
 .category {
