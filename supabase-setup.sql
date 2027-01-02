@@ -130,3 +130,38 @@ values (
 on conflict (id) do update
 set items = excluded.items,
     updated_at = excluded.updated_at;
+
+-- Replace the public gallery images while preserving reviews and contact data.
+insert into public.homebaker_content (id, content, updated_at)
+values (
+  1,
+  jsonb_build_object(
+    'gallery',
+    jsonb_build_object(
+      'eyebrow', 'A Glimpse of Our Bakes',
+      'title', 'Gallery',
+      'description', 'A small collection of sweet moments.',
+      'images', '[
+        {"image":"https://hqgvvihekvrrwddxguie.supabase.co/storage/v1/object/public/cake/Cakesimg/IMG-20261203-WA0010(1).jpg","alt":"Cake gallery image 1"},
+        {"image":"https://hqgvvihekvrrwddxguie.supabase.co/storage/v1/object/public/cake/Cakesimg/Screenshot_20270102_210424_Instagram.jpg","alt":"Cake gallery image 2"},
+        {"image":"https://hqgvvihekvrrwddxguie.supabase.co/storage/v1/object/public/cake/Cakesimg/IMG-20250527-WA0029.jpg","alt":"Cake gallery image 3"},
+        {"image":"https://hqgvvihekvrrwddxguie.supabase.co/storage/v1/object/public/cake/Cakesimg/Screenshot_20270102_210357_Instagram.jpg","alt":"Cake gallery image 4"},
+        {"image":"https://hqgvvihekvrrwddxguie.supabase.co/storage/v1/object/public/cake/Cakesimg/IMG-20261203-WA0011.jpg","alt":"Cake gallery image 5"},
+        {"image":"https://hqgvvihekvrrwddxguie.supabase.co/storage/v1/object/public/cake/Cakesimg/IMG-20250527-WA0025.jpg","alt":"Cake gallery image 6"},
+        {"image":"https://hqgvvihekvrrwddxguie.supabase.co/storage/v1/object/public/cake/Cakesimg/IMG-20261231-WA0013.jpg","alt":"Cake gallery image 7"},
+        {"image":"https://hqgvvihekvrrwddxguie.supabase.co/storage/v1/object/public/cake/Cakesimg/IMG-20261022-WA0012.jpg","alt":"Cake gallery image 8"},
+        {"image":"https://hqgvvihekvrrwddxguie.supabase.co/storage/v1/object/public/cake/Cakesimg/IMG-20260918-WA0006.jpg","alt":"Cake gallery image 9"},
+        {"image":"https://hqgvvihekvrrwddxguie.supabase.co/storage/v1/object/public/cake/Cakesimg/IMG-20261019-WA0011.jpg","alt":"Cake gallery image 10"}
+      ]'::jsonb
+    )
+  ),
+  now()
+)
+on conflict (id) do update
+set content = jsonb_set(
+      public.homebaker_content.content,
+      '{gallery,images}',
+      excluded.content -> 'gallery' -> 'images',
+      true
+    ),
+    updated_at = excluded.updated_at;
