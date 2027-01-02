@@ -17,6 +17,7 @@
 
   const categoryNames = {
     cakes: "Cakes",
+    "bento-cakes": "Bento Cakes",
     brownies: "Brownies",
     desserts: "Desserts",
     cookies: "Cookies"

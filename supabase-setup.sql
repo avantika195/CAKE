@@ -1,5 +1,5 @@
 -- Run once: Supabase Dashboard -> SQL Editor -> New query -> paste -> Run.
--- Safe to run again. It keeps any menu you have already saved.
+-- Safe to run again. It refreshes the public menu snapshot to match the site.
 
 create table if not exists public.homebaker_menu (
   id         integer primary key,
@@ -96,3 +96,35 @@ begin
     alter publication supabase_realtime add table public.homebaker_content;
   end if;
 end $$;
+
+-- Public menu snapshot. This is an upsert so rerunning the setup replaces
+-- the live menu with the same cards shown in index.html.
+insert into public.homebaker_menu (id, items, updated_at)
+values (
+  1,
+  '[
+    {"category":"cakes","title":"Chocolate Cake","description":"Moist chocolate sponge layered with smooth chocolate cream for true cocoa lovers.","price":"₹450 / ½ kg"},
+    {"category":"cakes","title":"Strawberry Cake","description":"Delicate vanilla sponge with strawberry filling and a light, creamy finish.","price":"₹400 / ½ kg"},
+    {"category":"cakes","title":"Vanilla Cake","description":"Fluffy vanilla sponge paired with silky vanilla cream and a timeless flavour.","price":"₹350 / ½ kg"},
+    {"category":"cakes","title":"Black Forest","description":"Chocolate sponge, cherry filling and whipped cream in a classic celebration cake.","price":"₹550 / ½ kg"},
+    {"category":"cakes","title":"Butterscotch","description":"Light sponge, caramel cream and crunchy butterscotch pieces in every bite.","price":"₹700 / ½ kg"},
+    {"category":"cakes","title":"Gulab Jamun Cake","description":"A fusion of soft cake, fragrant cardamom, creamy layers and gulab jamun pieces.","price":"₹750 / ½ kg"},
+    {"category":"bento-cakes","title":"Bento Cake","description":"Personalized mini cakes with custom flavours and a charming theme.","price":"Price on request"},
+    {"category":"brownies","title":"Fudgy Brownie","description":"Rich, fudgy chocolate brownie.","price":"₹550"},
+    {"category":"brownies","title":"Double Chocolate Brownie","description":"Chocolate brownie with an extra chocolatey finish.","price":"₹600"},
+    {"category":"brownies","title":"Triple Chocolate Brownie","description":"A triple chocolate treat for serious chocolate lovers.","price":"₹650"},
+    {"category":"brownies","title":"Nutella Brownie","description":"Fudgy brownie finished with Nutella.","price":"₹700"},
+    {"category":"brownies","title":"Biscoff Brownie","description":"Rich brownie topped with Biscoff flavour.","price":"₹700"},
+    {"category":"brownies","title":"Brownies","description":"Individual brownies by the piece.","price":"₹50 / piece"},
+    {"category":"brownies","title":"Brookies","description":"A delicious brownie-cookie blend.","price":"₹600 / ½ kg"},
+    {"category":"desserts","title":"Cupcakes — Without Icing","description":"Soft, freshly baked cupcakes without icing.","price":"₹90"},
+    {"category":"desserts","title":"Cupcakes — With Icing","description":"Soft cupcakes finished with creamy icing.","price":"₹120"},
+    {"category":"cookies","title":"Single-Serve Cookie","description":"One freshly baked 100g cookie.","price":"₹150 / 100g"},
+    {"category":"cookies","title":"Cookies — 250g","description":"Five 50g cookies, perfect for sharing.","price":"₹300 / 250g"},
+    {"category":"cookies","title":"Cookies — 500g","description":"Ten 50g cookies for a bigger treat.","price":"₹550 / 500g"}
+  ]'::jsonb,
+  now()
+)
+on conflict (id) do update
+set items = excluded.items,
+    updated_at = excluded.updated_at;
